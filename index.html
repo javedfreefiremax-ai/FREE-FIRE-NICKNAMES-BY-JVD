@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>FREE FIRE NICKNAMES | PRIME JVD</title>
+<style>
+:root{--bg:#090d18;--panel:#111a2b;--panel2:#17233a;--line:#263653;--text:#f4f7ff;--muted:#9eacc4;--gold:#ffbd45;--cyan:#45d7e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#26375d 0,transparent 48%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+header{padding:22px 16px 18px;text-align:center;border-bottom:1px solid #ffffff12;background:#080c16cc}
+.brand{display:inline-block;color:var(--gold);font-weight:950;letter-spacing:4px;font-size:clamp(25px,6vw,42px);text-shadow:0 0 22px #ffbd4550}
+h1{margin:8px 0 4px;font-size:clamp(19px,4vw,28px);letter-spacing:1.5px}
+.sub{margin:0;color:var(--muted);font-size:14px}
+.wrap{width:min(920px,calc(100% - 28px));margin:24px auto 50px}
+.hero{background:linear-gradient(135deg,#172641,#101827);border:1px solid var(--line);border-radius:20px;padding:22px}
+.hero h2{margin:0 0 7px;font-size:21px}.hero p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+.searchbox{margin-top:18px;display:flex;gap:9px}
+input{width:100%;min-width:0;background:#080e1a;border:1px solid #344765;border-radius:13px;padding:15px 16px;color:white;font-size:18px;outline:none}
+input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #45d7e822}
+button{border:0;border-radius:12px;padding:12px 16px;background:var(--gold);color:#16120a;font-weight:850;cursor:pointer}
+button:active{transform:scale(.98)}.clear{background:#263653;color:white}
+.tools{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0 0}.tools button{background:#263653;color:#eaf1ff;font-size:13px;padding:9px 12px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:24px 2px 12px}
+.section-head h3{margin:0;font-size:17px}.count{color:var(--muted);font-size:12px}
+#results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px}
+.styled{font-size:17px;overflow-wrap:anywhere;word-break:break-word;line-height:1.45;min-width:0}
+.copy{flex:none;background:#263653;color:#eaf1ff;padding:9px 11px;font-size:12px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:24px;border:1px dashed var(--line);border-radius:14px}
+.note{margin-top:18px;color:var(--muted);font-size:12px;line-height:1.6;background:#111a2b;border:1px solid var(--line);padding:14px;border-radius:13px}
+footer{text-align:center;color:#7e8da8;padding:20px;font-size:12px;border-top:1px solid #ffffff12}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e7f8ee;color:#10351f;padding:11px 16px;border-radius:99px;font-weight:800;transition:.2s;box-shadow:0 8px 30px #0008}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:560px){#results{grid-template-columns:1fr}.hero{padding:17px}.searchbox{flex-direction:column}.searchbox button{width:100%}.wrap{margin-top:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">PRIME JVD</div>
+  <h1>FREE FIRE NICKNAMES</h1>
+  <p class="sub">Type your name · Choose a style · Copy your nickname</p>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h2>Nickname Style Generator</h2>
+    <p>Apna naam likho aur turant 100 alag-alag text styles banao, jinmein CAPITAL aur small-caps styles bhi hain. Pasand aaye to Copy dabao.</p>
+    <div class="searchbox">
+      <input id="nameInput" maxlength="20" autocomplete="off" placeholder="Apna naam likho (e.g. Rahul)" aria-label="Enter your nickname">
+      <button id="generateBtn">GENERATE 100 STYLES</button>
+      <button class="clear" id="clearBtn">CLEAR</button>
+    </div>
+    <div class="tools">
+      <button id="selectBtn">Select all results</button>
+      <button id="sampleBtn">Try sample: RAHUL</button>
+    </div>
+  </section>
+  <div class="section-head"><h3>Your nickname styles</h3><span class="count" id="count">0 / 100 styles</span></div>
+  <section id="results" aria-live="polite"><div class="empty">Upar apna naam likho, phir Generate dabao.</div></section>
+  <aside class="note"><strong>Important:</strong> Free Fire har special Unicode character ko support nahi karta. Agar koi style game mein accept na ho, simple style try karo. Nickname ki in-game character limit aur rename rules bhi apply ho sakte hain. Is tool mein emojis add nahi kiye jaate.</aside>
+</main>
+<footer>Made for gamers · <strong>PRIME JVD</strong></footer>
+<div class="toast" id="toast">Copied!</div>
+<script>
+const input=document.getElementById('nameInput'), results=document.getElementById('results'), count=document.getElementById('count'), toast=document.getElementById('toast');
+const upper='ABCDEFGHIJKLMNOPQRSTUVWXYZ', lower='abcdefghijklmnopqrstuvwxyz', digits='0123456789';
+function mapChars(s,base,offset){return [...s].map(ch=>{let i=base.indexOf(ch);return i<0?ch:String.fromCodePoint(offset+i)}).join('')}
+function smallCaps(s){const a='abcdefghijklmnopqrstuvwxyz', b=['ᴀ','ʙ','ᴄ','ᴅ','ᴇ','ꜰ','ɢ','ʜ','ɪ','ᴊ','ᴋ','ʟ','ᴍ','ɴ','ᴏ','ᴘ','ǫ','ʀ','s','ᴛ','ᴜ','ᴠ','ᴡ','x','ʏ','ᴢ'];return [...s].map(c=>{const i=a.indexOf(c.toLowerCase());return i<0?c:b[i]}).join('')}
+const styles=[
+s=>s.toUpperCase(),s=>s.toLowerCase(),s=>s[0]?.toUpperCase()+s.slice(1).toLowerCase(),
+s=>mapChars(s,upper,0x1D400),s=>mapChars(s,lower,0x1D41A),
+s=>mapChars(s,upper,0x1D434),s=>mapChars(s,lower,0x1D44E),
+s=>mapChars(s,upper,0x1D468),s=>mapChars(s,lower,0x1D482),
+s=>mapChars(s,upper,0x1D5A0),s=>mapChars(s,lower,0x1D5BA),
+s=>mapChars(s,upper,0x1D5D4),s=>mapChars(s,lower,0x1D5EE),
+s=>mapChars(s,upper,0x1D608),s=>mapChars(s,lower,0x1D622),
+s=>mapChars(s,upper,0x1D63C),s=>mapChars(s,lower,0x1D656),
+s=>mapChars(s,upper,0x1D670),s=>mapChars(s,lower,0x1D68A),
+s=>mapChars(s,upper,0x1D538),s=>mapChars(s,lower,0x1D552),
+s=>mapChars(s,upper,0x1D4D0),s=>mapChars(s,lower,0x1D4EA),
+s=>mapChars(s,upper,0x1D4A0),s=>mapChars(s,lower,0x1D4BA),
+s=>mapChars(s,upper,0x1D49C),s=>mapChars(s,lower,0x1D4B6),
+s=>mapChars(s,upper,0x1D4D0),s=>mapChars(s,lower,0x1D4EA),
+s=>[...s].map(c=>c===' '?c:c+'\u0332').join(''),
+s=>[...s].map(c=>c===' '?c:c+'\u0305').join(''),
+s=>[...s].map(c=>c===' '?c:c+'\u0336').join(''),
+s=>[...s].map(c=>c===' '?c:c+'\u0307').join(''),
+s=>[...s].map(c=>c===' '?c:c+'\u0308').join(''),
+s=>[...s].map(c=>c===' '?c:c+'\u0331').join(''),
+s=>'『'+s+'』',s=>'【'+s+'】',s=>'〖'+s+'〗',s=>'「'+s+'」',s=>'《'+s+'》',
+s=>'꧁'+s+'꧂',s=>'乂'+s+'乂',s=>'么'+s+'么',s=>'彡'+s+'彡',s=>'ツ'+s+'',
+s=>'亗'+s+'亗',s=>'〆'+s+'〆',s=>'メ'+s+'メ',s=>'々'+s+'々',s=>'乛'+s+'乛',
+s=>'×͜× '+s,s=>'么 '+s,s=>'『'+s.toUpperCase()+'』',s=>'乂 '+s.toUpperCase(),
+s=>'亗 '+s.toUpperCase(),s=>'〆 '+s.toUpperCase(),s=>'彡 '+s.toUpperCase(),
+s=>'• '+s+' •',s=>'丨'+s+'丨',s=>'丨 '+s+' 丨',s=>'乂_'+s+'_乂',
+s=>'xX_'+s+'_Xx',s=>'ツ_'+s+'_ツ',s=>'『_'+s+'_』',s=>'【_'+s+'_】',
+s=>'★彡'+s+'彡★',s=>'ミ★'+s+'★彡',s=>'乂•'+s+'•乂',s=>'亗•'+s+'•亗',
+s=>'么•'+s+'•么',s=>'〆•'+s+'•〆',s=>'『'+s+'』',s=>'《'+s+'》',
+s=>'〈'+s+'〉',s=>'〔'+s+'〕',s=>'〖'+s+'〗',s=>'〘'+s+'〙',
+s=>'꧁༺'+s+'༻꧂',s=>'༒'+s+'༒',s=>'♛'+s+'♛',s=>'♚'+s+'♚',
+s=>'『ᴾᴿᴼ』'+s,s=>'ᴳᵒᵈ '+s,s=>'ᴷᴵᴺᴳ '+s,s=>'ᴹᴿ '+s,
+s=>'᭄'+s+'᭄',s=>'Ꭰ'+s,s=>'Ꮶ '+s,s=>'Ꮢ '+s,
+s=>s.split('').join(' '),s=>s.split('').join('・'),s=>s.split('').join('丨'),
+s=>s.toUpperCase().split('').join('_'),s=>s.toLowerCase().split('').join('.'),
+s=>'乂'+s.toUpperCase()+'乂',s=>'亗'+s.toUpperCase()+'亗',
+s=>'『'+s.toUpperCase()+'』',s=>'么'+s.toUpperCase()+'么',
+s=>'彡'+s.toUpperCase()+'彡',s=>'〆'+s.toUpperCase()+'〆',
+s=>'×'+s+'×',s=>'+'+s+'+',s=>'='+s+'=',s=>'_'+s+'_'
+];
+function make(){const raw=input.value.trim();if(!raw){results.innerHTML='<div class="empty">Pehle apna naam type karo.</div>';count.textContent='0 / 100 styles';return}
+const unique=[];const upperRaw=raw.toUpperCase();
+// Most styles use uppercase letters for a stronger gaming-name look.
+for(const fn of styles){let v=fn(upperRaw).replace(/[a-z]/g,c=>c.toUpperCase());if(v&&!unique.includes(v))unique.push(v)}
+// First letter normal-sized, remaining letters in small caps (e.g. Jᴀᴠᴇᴅ).
+const firstCap=[...raw][0]||'';const rest=[...raw].slice(1).join('');
+[ firstCap+smallCaps(rest), firstCap.toUpperCase()+smallCaps(rest), firstCap.toUpperCase()+' '+smallCaps(rest), '『'+firstCap+smallCaps(rest)+'』', '乂'+firstCap+smallCaps(rest)+'乂', '亗'+firstCap+smallCaps(rest)+'亗', '〆'+firstCap+smallCaps(rest)+'〆', '丨'+firstCap+smallCaps(rest)+'丨', '『'+firstCap.toUpperCase()+smallCaps(rest)+'』', '꧁'+firstCap+smallCaps(rest)+'꧂' ].forEach(v=>{if(v&&!unique.includes(v))unique.push(v)});
+let n=1;while(unique.length<100){let v=[`『${raw}』`,`乂${raw}乂`,`亗${raw}亗`,`〆${raw}〆`][n%4]+' '+n++;if(!unique.includes(v))unique.push(v)}
+const list=unique.slice(0,100);count.textContent=list.length+' / 100 styles';results.innerHTML='';
+list.forEach((v,i)=>{const card=document.createElement('div');card.className='item';const name=document.createElement('div');name.className='styled';name.textContent=v;const btn=document.createElement('button');btn.className='copy';btn.textContent='COPY';btn.addEventListener('click',()=>copy(v));card.append(name,btn);results.append(card)})}
+async function copy(value){try{await navigator.clipboard.writeText(value);toast.textContent='Copied!';}catch(e){const t=document.createElement('textarea');t.value=value;document.body.append(t);t.select();document.execCommand('copy');t.remove();toast.textContent='Copied!';}toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1400)}
+document.getElementById('generateBtn').onclick=make;
+document.getElementById('clearBtn').onclick=()=>{input.value='';results.innerHTML='<div class="empty">Upar apna naam likho, phir Generate dabao.</div>';count.textContent='0 / 100 styles';input.focus()};
+document.getElementById('sampleBtn').onclick=()=>{input.value='RAHUL';make()};
+document.getElementById('selectBtn').onclick=()=>{const values=[...results.querySelectorAll('.styled')].map(x=>x.textContent).join('\n');if(values)copy(values)};
+input.addEventListener('keydown',e=>{if(e.key==='Enter')make()});
+</script>
+</body>
+</html>
